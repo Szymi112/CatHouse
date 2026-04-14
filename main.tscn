@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://d0df35hype7i8"]
+
+[ext_resource type="Script" uid="uid://dadq3bxd5kvh6" path="res://character_body_2d.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://dxusqedr83bdk" path="res://Sprites/CatIdle2.png" id="2_7mycd"]
+[ext_resource type="Texture2D" uid="uid://b712b84u0ry7u" path="res://Sprites/CatIdle1.png" id="2_kek77"]
+[ext_resource type="Texture2D" uid="uid://bgbgpkunixm0q" path="res://Sprites/CatAnimated1.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://u3m58h28typ5" path="res://Sprites/CatAnimated2.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bvtbn57sm4duw" path="res://Sprites/CatIdle3.png" id="4_4c57u"]
+[ext_resource type="Texture2D" uid="uid://bowpesqcm34ge" path="res://Sprites/CatAnimated3.png" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://c2orb85h58fw2" path="res://Sprites/CatAnimated4.png" id="5_5vw27"]
+[ext_resource type="Texture2D" uid="uid://b8vs67xgaxns6" path="res://Sprites/CatIdle4.png" id="5_efxa6"]
+[ext_resource type="Texture2D" uid="uid://bhwqs88cinu7k" path="res://TileMap.png" id="10_4c57u"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1bvp3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kek77")
+}, {
+"duration": 0.5,
+"texture": ExtResource("2_7mycd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4c57u")
+}, {
+"duration": 0.7,
+"texture": ExtResource("5_efxa6")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lquwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7mycd")
+}, {
+"duration": 0.5,
+"texture": ExtResource("4_272bh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5vw27")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 11.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lquwl"]
+radius = 43.011627
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_efxa6"]
+texture = ExtResource("10_4c57u")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_dg77c"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_efxa6")
+
+[node name="Main" type="Node" unique_id=280515929]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1625764805]
+position = Vector2(-136, 16)
+script = ExtResource("1_0xm2m")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=937596102]
+position = Vector2(136, -16)
+zoom = Vector2(0.5, 0.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1039946719]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_1bvp3")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=574777401]
+shape = SubResource("CircleShape2D_lquwl")
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1672941241]
+scale = Vector2(4, 4)
+tile_set = SubResource("TileSet_dg77c")
+format = 2
+layer_0/tile_data = PackedInt32Array(131069, 65537, 0, 131067, 65537, 0, 131068, 65537, 0, 131070, 65537, 0, 131071, 65537, 0, 65536, 65537, 0, 65537, 65537, 0, 65538, 65537, 0, 196603, 65537, 1, 196604, 65537, 1, 196605, 65537, 1, 196606, 65537, 1, 196607, 65537, 1, 131072, 65537, 1, 131073, 65537, 1, 131074, 65537, 1, 131075, 65537, 1, 196610, 65537, 1, 196609, 65537, 1, 196608, 65537, 1, 262143, 65537, 1, 262142, 65537, 1, 262141, 65537, 1, 262140, 65537, 1, 262139, 65537, 1, 196611, 65537, 1, 327675, 65537, 1, 393211, 65537, 1, 327676, 65537, 1, 393212, 65537, 1, 327677, 65537, 1, 393213, 65537, 1, 327678, 65537, 1, 393214, 65537, 1, 327679, 65537, 1, 393215, 65537, 1, 262144, 65537, 1, 327680, 65537, 1, 262145, 65537, 1, 327681, 65537, 1, 262146, 65537, 1, 327682, 65537, 1, 262147, 65537, 1, 327683, 65537, 1, 458747, 65537, 1, 524283, 65537, 1, 458748, 65537, 1, 524284, 65537, 1, 458749, 65537, 1, 524285, 65537, 1, 458750, 65537, 1, 524286, 65537, 1, 458751, 65537, 1, 524287, 65537, 1, 393216, 65537, 1, 458752, 65537, 1, 393217, 65537, 1, 458753, 65537, 1, 393218, 65537, 1, 458754, 65537, 1, 393219, 65537, 1, 458755, 65537, 1, 196600, 65537, 1, 262136, 65537, 1, 327672, 65537, 1, 393208, 65537, 1, 458744, 65537, 1, 524280, 65537, 1, 589816, 65537, 1, 196601, 65537, 1, 262137, 65537, 1, 327673, 65537, 1, 393209, 65537, 1, 458745, 65537, 1, 524281, 65537, 1, 589817, 65537, 1, 196602, 65537, 1, 262138, 65537, 1, 327674, 65537, 1, 393210, 65537, 1, 458746, 65537, 1, 524282, 65537, 1, 589818, 65537, 1, -131078, 65537, 1342177280, -65542, 65537, 1342177280, -6, 65537, 1342177280, 65530, 65537, 1342177280, -65536, 65537, 0, -65535, 65537, 0, -131080, 65537, 1, -65544, 65537, 1, -8, 65537, 1, 65528, 65537, 1, 131064, 65537, 1, -131079, 65537, 1, -65543, 65537, 1, -7, 65537, 1, 65529, 65537, 1, 131065, 65537, 1, -131083, 65537, 1, -65547, 65537, 1, -11, 65537, 1, 65525, 65537, 1, 131061, 65537, 1, 196597, 65537, 1, 262133, 65537, 1, 327669, 65537, 1, 393205, 65537, 1, 458741, 65537, 1, -131082, 65537, 1, -65546, 65537, 1, -10, 65537, 1, 65526, 65537, 1, 131062, 65537, 1, 196598, 65537, 1, 262134, 65537, 1, 327670, 65537, 1, 393206, 65537, 1, 458742, 65537, 1, -131081, 65537, 1, -65545, 65537, 1, -9, 65537, 1, 65527, 65537, 1, 131063, 65537, 1, 196599, 65537, 1, 262135, 65537, 1, 327671, 65537, 1, 393207, 65537, 1, 458743, 65537, 1, 524277, 65537, 1, 589813, 65537, 1, 524278, 65537, 1, 589814, 65537, 1, 524279, 65537, 1, 589815, 65537, 1)
